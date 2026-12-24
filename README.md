@@ -1,0 +1,20 @@
+# DNAJA1 variant stability at matched residue positions
+
+How different are the stability scores of alanine (A) and glycine (G) substitutions at the **same position** in the assayed DNAJA1 fragment?
+
+Across 55 complete position pairs, the mean A-minus-G score difference is **+0.6115 kcal/mol**. Each position contributes one difference. The positive mean describes this set of positions in this fragment. The assay measures stability in a cell-free proteolysis experiment; cellular chaperone function was outside its scope.
+
+## Reproduce the pairs
+
+1. From the [ProteinGym v1.3 substitution archive](https://marks.hms.harvard.edu/proteingym/ProteinGym_v1.3/DMS_ProteinGym_substitutions.zip), extract `DNJA1_HUMAN_Tsuboyama_2023_2LO1.csv`. Save the [assay reference table](https://raw.githubusercontent.com/OATML-Markslab/ProteinGym/main/reference_files/DMS_substitutions.csv) alongside it.
+2. Run the command below with base R. It writes a table of eligible positions and a one-row summary to the output folder.
+
+```sh
+Rscript pair_positions.R DNJA1_HUMAN_Tsuboyama_2023_2LO1.csv DMS_substitutions.csv results
+```
+
+The script validates each finite single substitution against the reference fragment and the reported mutated sequence. Nine of 65 positions already contain A or G, so only 56 positions allow both substitutions. Position 7 lacks an observed L7G score and remains visible as an incomplete row. The mean uses the other 55 positions. [Position table](results/eligible_positions.csv) · [Summary](results/summary.csv)
+
+## Origin and contributions
+
+This is a portfolio adaptation of Keyi Zhao’s ENV221 statistical analysis at Xi’an Jiaotong-Liverpool University. The coursework used a same-position A/G comparison. Codex assisted with adapting the R workflow and checking it against the archived analysis. The experimental measurements come from [Tsuboyama et al. (2023)](https://doi.org/10.1038/s41586-023-06328-6); the processed scores come from ProteinGym. The score difference uses the published stability scale and direction.
