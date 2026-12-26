@@ -4,6 +4,10 @@ How different are the stability scores of alanine (A) and glycine (G) substituti
 
 Across 55 complete position pairs, the mean A-minus-G score difference is **+0.6115 kcal/mol**. Each position contributes one difference. The positive mean describes this set of positions in this fragment. The assay measures stability in a cell-free proteolysis experiment; cellular chaperone function was outside its scope.
 
+![DNAJA1 position differences and mean intervals under three working models](results/paired_stability.png)
+
+Teal and orange points show positive and negative differences. Ticks at the bottom of the first panel retain the locations of excluded native A/G residues (gray) and the incomplete pair (orange).
+
 ## Reproduce the pairs
 
 1. From the [ProteinGym v1.3 substitution archive](https://marks.hms.harvard.edu/proteingym/ProteinGym_v1.3/DMS_ProteinGym_substitutions.zip), extract `DNJA1_HUMAN_Tsuboyama_2023_2LO1.csv`. Save the [assay reference table](https://raw.githubusercontent.com/OATML-Markslab/ProteinGym/main/reference_files/DMS_substitutions.csv) alongside it.
@@ -22,10 +26,11 @@ The paired t interval is **0.4381 to 0.7849 kcal/mol**, conditional on treating 
 ```sh
 Rscript -e 'install.packages("boot", repos="https://cloud.r-project.org")'
 Rscript estimate_difference.R results/eligible_positions.csv results
+Rscript plot_results.R results
 ```
 
 The block analysis probes sensitivity to short-range sequence dependence. These intervals are conditional on their respective models and concern positions within the assayed fragment. They do not propagate per-variant measurement uncertainty or capture all possible dependencies in the folded structure.
 
 ## Origin and contributions
 
-This is a portfolio adaptation of Keyi Zhao’s ENV221 statistical analysis at Xi’an Jiaotong-Liverpool University. The coursework used a same-position A/G comparison. Codex assisted with adapting the R workflow and checking it against the archived analysis. The experimental measurements come from [Tsuboyama et al. (2023)](https://doi.org/10.1038/s41586-023-06328-6); the processed scores come from ProteinGym. The score difference uses the published stability scale and direction.
+This is a portfolio adaptation of Keyi Zhao’s ENV221 statistical analysis at Xi’an Jiaotong-Liverpool University. The coursework used a same-position A/G comparison. Codex assisted with adapting the R workflow and checking that all 55 differences and the three reported intervals match the archived analysis. The experimental measurements come from [Tsuboyama et al. (2023)](https://doi.org/10.1038/s41586-023-06328-6); the processed scores come from ProteinGym. The original course audit matched the scores to medians of the authors’ unfolding free-energy changes for the same assayed sequences. Positive A-minus-G values favor A in this assay.
