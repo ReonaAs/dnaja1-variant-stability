@@ -15,6 +15,17 @@ Rscript pair_positions.R DNJA1_HUMAN_Tsuboyama_2023_2LO1.csv DMS_substitutions.c
 
 The script validates each finite single substitution against the reference fragment and the reported mutated sequence. Nine of 65 positions already contain A or G, so only 56 positions allow both substitutions. Position 7 lacks an observed L7G score and remains visible as an incomplete row. The mean uses the other 55 positions. [Position table](results/eligible_positions.csv) · [Summary](results/summary.csv)
 
+## How sensitive is the mean to the uncertainty model?
+
+The paired t interval is **0.4381 to 0.7849 kcal/mol**, conditional on treating position-level differences as independent with a common mean. The sequence block bootstrap gives **0.4300 to 0.7989** with three-residue blocks and **0.4163 to 0.8230** with five-residue blocks. Each uses 50,000 resamples. Blocks follow the full 65-residue sequence; a mask keeps unobserved differences out of the resampled mean. [Interval table](results/intervals.csv)
+
+```sh
+Rscript -e 'install.packages("boot", repos="https://cloud.r-project.org")'
+Rscript estimate_difference.R results/eligible_positions.csv results
+```
+
+The block analysis probes sensitivity to short-range sequence dependence. These intervals are conditional on their respective models and concern positions within the assayed fragment. They do not propagate per-variant measurement uncertainty or capture all possible dependencies in the folded structure.
+
 ## Origin and contributions
 
 This is a portfolio adaptation of Keyi Zhao’s ENV221 statistical analysis at Xi’an Jiaotong-Liverpool University. The coursework used a same-position A/G comparison. Codex assisted with adapting the R workflow and checking it against the archived analysis. The experimental measurements come from [Tsuboyama et al. (2023)](https://doi.org/10.1038/s41586-023-06328-6); the processed scores come from ProteinGym. The score difference uses the published stability scale and direction.
