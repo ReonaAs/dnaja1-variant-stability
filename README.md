@@ -31,6 +31,18 @@ Rscript plot_results.R results
 
 The block analysis probes sensitivity to short-range sequence dependence. These intervals are conditional on their respective models and concern positions within the assayed fragment. They do not propagate per-variant measurement uncertainty or capture all possible dependencies in the folded structure.
 
+## What does a difference in kcal/mol mean?
+
+For this assay, the score is on the change in unfolding free energy scale. Unfolding free energy is the free energy of the unfolded state minus that of the folded state, so a larger value means unfolding is less favorable. The author’s wild-type reference cancels when subtracting G from A at the same position. The mean A-minus-G difference therefore describes thermodynamic stability in the assayed fragment under the study’s experimental model.
+
+The audit matched all **2,264 processed rows** by assayed amino-acid sequence to the raw table. Each ProteinGym score agreed with the median author `ddG_ML_float` within 10⁻¹² kcal/mol. For all **55 complete pairs**, subtracting the medians of the absolute `dG_ML_float` values gave the same A-minus-G difference within that tolerance. [Audit summary](results/score_audit.csv)
+
+To reproduce the audit, extract the DNAJA1 assay CSV from the [raw ProteinGym v1.3 archive](https://marks.hms.harvard.edu/proteingym/ProteinGym_v1.3/substitutions_raw_DMS.zip) into a separate directory so it keeps its original name. The second argument is the processed assay from the pairing step.
+
+```sh
+Rscript audit_score_scale.R substitutions_raw_DMS/DNJA1_HUMAN_Tsuboyama_2023_2LO1.csv DNJA1_HUMAN_Tsuboyama_2023_2LO1.csv results/eligible_positions.csv results/score_audit.csv
+```
+
 ## Origin and contributions
 
 This is a portfolio adaptation of Keyi Zhao’s ENV221 statistical analysis at Xi’an Jiaotong-Liverpool University. The coursework used a same-position A/G comparison. Codex assisted with adapting the R workflow and checking that all 55 differences and the three reported intervals match the archived analysis. The experimental measurements come from [Tsuboyama et al. (2023)](https://doi.org/10.1038/s41586-023-06328-6); the processed scores come from ProteinGym. The original course audit matched the scores to medians of the authors’ unfolding free-energy changes for the same assayed sequences. Positive A-minus-G values favor A in this assay.
