@@ -43,6 +43,10 @@ To reproduce the audit, extract the DNAJA1 assay CSV from the [raw ProteinGym v1
 Rscript audit_score_scale.R substitutions_raw_DMS/DNJA1_HUMAN_Tsuboyama_2023_2LO1.csv DNJA1_HUMAN_Tsuboyama_2023_2LO1.csv results/eligible_positions.csv results/score_audit.csv
 ```
 
+### Does the flanking sequence affect the mean?
+
+Some variants have raw estimates from constructs with different flanking sequences. The audit identifies the flank whose wild-type median matches the processed score offset, then recomputes the same 55 pairs using only estimates with that flank. Four raw records from the paired variants are excluded in this check, and all 55 pairs remain complete. The mean changes from **+0.6115** to **+0.6104 kcal/mol** (−0.0011 kcal/mol). This check tests the sensitivity of the observed mean to pooling flanks in this dataset. [Audit summary](results/score_audit.csv)
+
 ## Origin and contributions
 
 This is a portfolio adaptation of Keyi Zhao’s ENV221 statistical analysis at Xi’an Jiaotong-Liverpool University. The coursework used a same-position A/G comparison. Codex assisted with adapting the R workflow and checking that all 55 differences and the three reported intervals match the archived analysis. The experimental measurements come from [Tsuboyama et al. (2023)](https://doi.org/10.1038/s41586-023-06328-6); the processed scores come from ProteinGym. The original course audit matched the scores to medians of the authors’ unfolding free-energy changes for the same assayed sequences. Positive A-minus-G values favor A in this assay.
