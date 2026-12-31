@@ -57,6 +57,16 @@ Download [2LO1 as a PDB file](https://files.rcsb.org/download/2LO1.pdb) and run 
 Rscript map_structure.R 2LO1.pdb results/eligible_positions.csv results
 ```
 
+### Exploratory contact analysis
+
+Across the same 55 positions, the fitted A-minus-G difference increases by **0.1135 kcal/mol per additional median Cα contact** (R² = **0.142**). The HC3 95% interval is **0.0291 to 0.1979 kcal/mol per contact** and assumes independent positions. Fixed blocks of three or five residues provide a sensitivity check for short-range sequence dependence. [Slope and intervals](results/exploratory_contact_slope.csv)
+
+```sh
+Rscript explore_contacts.R results/structure_by_position.csv results
+```
+
+The course analysis added this comparison after inspecting the data. The contact count summarizes the reference structure; the result describes an association within this fragment. The 20 conformers contribute to each site's median contact count, leaving 55 observations in the regression.
+
 ## Origin and contributions
 
 This is a portfolio adaptation of Keyi Zhao’s ENV221 statistical analysis at Xi’an Jiaotong-Liverpool University. The coursework used a same-position A/G comparison. Codex assisted with adapting the R workflow and checking that all 55 differences and the three reported intervals match the archived analysis. The experimental measurements come from [Tsuboyama et al. (2023)](https://doi.org/10.1038/s41586-023-06328-6); the processed scores come from ProteinGym. The original course audit matched the scores to medians of the authors’ unfolding free-energy changes for the same assayed sequences. Positive A-minus-G values favor A in this assay.
