@@ -1,0 +1,56 @@
+"position","native","A_minus_G","pdb_residue","annotation","contacts8"
+1,"T",0.0766086367532978,6,"Not annotated helical",3
+2,"T",0.0903907982453447,7,"Alpha-helix annotation",3
+3,"Y",2.04530927806786,8,"Alpha-helix annotation",6
+4,"Y",0.854241332844184,9,"Alpha-helix annotation",8
+5,"D",0.51108695703228,10,"Alpha-helix annotation",6
+6,"V",2.48645146196831,11,"Alpha-helix annotation",7
+9,"V",2.54549727949144,14,"Not annotated helical",7
+10,"K",0.380860615673182,15,"Not annotated helical",3
+11,"P",0.919587847674233,16,"Not annotated helical",3
+12,"N",-0.336775099515766,17,"Not annotated helical",0.5
+14,"T",-0.503485854669603,19,"Alpha-helix annotation",2
+15,"Q",0.585541330112063,20,"Alpha-helix annotation",4
+16,"E",0.316066414839505,21,"Alpha-helix annotation",2
+17,"E",0.721349611116797,22,"Alpha-helix annotation",5
+18,"L",1.51439058504043,23,"Alpha-helix annotation",9
+19,"K",0.653339679686425,24,"Alpha-helix annotation",4
+20,"K",0.942985980746088,25,"Alpha-helix annotation",4
+22,"Y",1.40312375255935,27,"Alpha-helix annotation",7
+23,"R",1.0587629226764,28,"Alpha-helix annotation",4
+24,"K",0.592557488391888,29,"Alpha-helix annotation",4
+25,"L",0.997573517233652,30,"Alpha-helix annotation",6
+27,"L",0.706694843572305,32,"Alpha-helix annotation",3
+28,"K",0.848112350638528,33,"Alpha-helix annotation",4
+29,"Y",0.496367411089372,34,"Alpha-helix annotation",8
+30,"H",-0.432098850180653,35,"Alpha-helix annotation",8
+31,"P",-0.0195997145578146,36,"Other helix annotation",5
+32,"D",0.402844776032493,37,"Other helix annotation",1
+33,"K",0.43193651408904,38,"Other helix annotation",3
+34,"N",0.403416560687593,39,"Other helix annotation",6
+35,"P",-0.0868301939101279,40,"Not annotated helical",4
+36,"N",0.278059884401086,41,"Not annotated helical",2
+37,"E",-0.0758327513647341,42,"Alpha-helix annotation",6
+39,"E",0.24778019009017,44,"Alpha-helix annotation",3
+40,"K",1.16340681001576,45,"Alpha-helix annotation",4
+41,"F",0.490337267092444,46,"Alpha-helix annotation",7
+42,"K",0.970790834994586,47,"Alpha-helix annotation",4
+43,"Q",1.13939180752761,48,"Alpha-helix annotation",5
+44,"I",1.36149405610608,49,"Alpha-helix annotation",9
+45,"S",0.788918396824451,50,"Alpha-helix annotation",4
+46,"Q",0.857711133581371,51,"Alpha-helix annotation",4
+48,"Y",-0.156698098311627,53,"Alpha-helix annotation",8
+49,"E",0.614510747778716,54,"Alpha-helix annotation",4
+50,"V",1.24490375163498,55,"Alpha-helix annotation",7
+51,"L",0.619535092692415,56,"Alpha-helix annotation",8
+52,"S",-0.239205379004004,57,"Not annotated helical",5
+53,"D",0.406564917431824,58,"Alpha-helix annotation",4
+55,"K",0.328739725133961,60,"Alpha-helix annotation",2
+56,"K",0.718732967084987,61,"Alpha-helix annotation",7
+57,"R",-0.0345364488874025,62,"Alpha-helix annotation",7
+58,"E",0.711747090702465,63,"Alpha-helix annotation",4
+59,"L",1.05879347239891,64,"Alpha-helix annotation",6
+60,"Y",0.239223523255442,65,"Alpha-helix annotation",6
+61,"D",-0.272894913791775,66,"Alpha-helix annotation",3
+62,"K",0.507128127530254,67,"Not annotated helical",2
+65,"E",0.057387303892817,70,"Not annotated helical",2

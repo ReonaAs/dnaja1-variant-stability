@@ -47,6 +47,16 @@ Rscript audit_score_scale.R substitutions_raw_DMS/DNJA1_HUMAN_Tsuboyama_2023_2LO
 
 Some variants have raw estimates from constructs with different flanking sequences. The audit identifies the flank whose wild-type median matches the processed score offset, then recomputes the same 55 pairs using only estimates with that flank. Four raw records from the paired variants are excluded in this check, and all 55 pairs remain complete. The mean changes from **+0.6115** to **+0.6104 kcal/mol** (−0.0011 kcal/mol). This check tests the sensitivity of the observed mean to pooling flanks in this dataset. [Audit summary](results/score_audit.csv)
 
+## Where are the paired sites in the structure?
+
+The 65-residue assay fragment maps to chain A residues 6–70 in [PDB 2LO1](https://www.rcsb.org/structure/2LO1). Among the 55 complete pairs, the deposited annotations place 41 in alpha helices, 4 in another helix class and 10 outside annotated helices. The group means are descriptive. [Summary by annotation](results/structure_by_annotation.csv) · [Site table](results/structure_by_position.csv)
+
+Download [2LO1 as a PDB file](https://files.rcsb.org/download/2LO1.pdb) and run the mapping in base R. For each site, the output includes the median count across 20 NMR conformers of fragment Cα neighbours within 8 Å and more than two residues away along the sequence.
+
+```sh
+Rscript map_structure.R 2LO1.pdb results/eligible_positions.csv results
+```
+
 ## Origin and contributions
 
 This is a portfolio adaptation of Keyi Zhao’s ENV221 statistical analysis at Xi’an Jiaotong-Liverpool University. The coursework used a same-position A/G comparison. Codex assisted with adapting the R workflow and checking that all 55 differences and the three reported intervals match the archived analysis. The experimental measurements come from [Tsuboyama et al. (2023)](https://doi.org/10.1038/s41586-023-06328-6); the processed scores come from ProteinGym. The original course audit matched the scores to medians of the authors’ unfolding free-energy changes for the same assayed sequences. Positive A-minus-G values favor A in this assay.
