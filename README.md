@@ -67,6 +67,10 @@ Rscript explore_contacts.R results/structure_by_position.csv results
 
 The course analysis added this comparison after inspecting the data. The contact count summarizes the reference structure; the result describes an association within this fragment. The 20 conformers contribute to each site's median contact count, leaving 55 observations in the regression.
 
+### Does one position drive the fitted slope?
+
+The same script refits the model 55 times, omitting one position at a time. Slopes range from **0.0977** (omitting position 9) to **0.1333** (omitting position 30) kcal/mol per contact. Position 30 also has the largest Cook's distance (**0.190**). The positive slope survives every single-position omission in this fragment. This diagnostic addresses sensitivity to individual observations. Shared sequence and structural dependencies still matter for inference. [Influence table](results/contact_influence.csv)
+
 ## Origin and contributions
 
 This is a portfolio adaptation of Keyi Zhao’s ENV221 statistical analysis at Xi’an Jiaotong-Liverpool University. The coursework used a same-position A/G comparison. Codex assisted with adapting the R workflow and checking that all 55 differences and the three reported intervals match the archived analysis. The experimental measurements come from [Tsuboyama et al. (2023)](https://doi.org/10.1038/s41586-023-06328-6); the processed scores come from ProteinGym. The original course audit matched the scores to medians of the authors’ unfolding free-energy changes for the same assayed sequences. Positive A-minus-G values favor A in this assay.

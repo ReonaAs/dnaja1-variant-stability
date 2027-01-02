@@ -46,4 +46,14 @@ for (block_length in c(3L, 5L)) {
 }
 dir.create(args[2], recursive = TRUE, showWarnings = FALSE)
 write.csv(report, file.path(args[2], "exploratory_contact_slope.csv"), row.names = FALSE)
+
+leave_one_out <- vapply(seq_along(y), function(i) {
+    unname(coef(lm(y[-i] ~ x[-i]))[2])
+}, numeric(1))
+stopifnot(all(is.finite(leave_one_out)))
+diagnostics <- data.frame(position = sites$position, fitted = fitted(fit),
+                          residual = residuals(fit), leverage = hatvalues(fit),
+                          cooks_distance = cooks.distance(fit),
+                          leave_one_out_slope = leave_one_out)
+write.csv(diagnostics, file.path(args[2], "contact_influence.csv"), row.names = FALSE)
 print(report, row.names = FALSE)
